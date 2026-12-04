@@ -1,8 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './components/app/app';
-
-const CARD_COUNT = 20;
+import { films } from './mock/films';
 
 const promoFilm = {
   titlePromo: 'The Grand Budapest Hotel',
@@ -16,6 +15,6 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-    <App countCard={CARD_COUNT} infoPromo={promoFilm} />
+    <App infoPromo={promoFilm} films={films} />
   </React.StrictMode>,
 );

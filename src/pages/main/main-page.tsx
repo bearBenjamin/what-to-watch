@@ -1,23 +1,20 @@
 import React from 'react';
-import FilmCard from '../../components/card/film-card';
+import { ListFilm } from '../../components/list-film/list-film';
+import { type Film } from '../../types/types';
 
 type PromoFilm = {
-    titlePromo: string;
-    genrePromo: string;
-    datePromo: string;
-}
-
-type MainPageProps = {
-  countCard: number;
-  infoPromo: PromoFilm;
+  titlePromo: string;
+  genrePromo: string;
+  datePromo: string;
 };
 
-function MainPage({ countCard, infoPromo }: MainPageProps): JSX.Element {
-  const cards = Array.from({ length: countCard }, (_, index) => (
-    <FilmCard key={index} />
-  ));
+type MainPageProps = {
+  infoPromo: PromoFilm;
+  films: Film[];
+};
 
-  const {titlePromo, genrePromo, datePromo} = infoPromo;
+function MainPage({ infoPromo, films }: MainPageProps): JSX.Element {
+  const { titlePromo, genrePromo, datePromo } = infoPromo;
 
   return (
     <React.Fragment>
@@ -157,10 +154,7 @@ function MainPage({ countCard, infoPromo }: MainPageProps): JSX.Element {
             </li>
           </ul>
 
-          <div className="catalog__films-list">
-            {cards}
-          </div>
-
+          <ListFilm films={films} />
           <div className="catalog__more">
             <button className="catalog__button" type="button">
               Show more

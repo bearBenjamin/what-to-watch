@@ -7,21 +7,22 @@ import Player from '../../pages/player/player';
 import NoFoundPage from '../../pages/no-found-page/no-found-page';
 import PrivateRoute from '../../pages/private-route/private-route';
 import { AppRoute, AuthorizationStatus } from '../../const';
+import { type Film } from '../../types/types';
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 type AppProps = {
-  countCard: number;
   infoPromo: PromoFilm;
+  films: Film[];
 };
 
-function App({ countCard, infoPromo }: AppProps): JSX.Element {
+function App({ infoPromo, films }: AppProps): JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
         <Route
           path={AppRoute.Main}
-          element={<MainPage countCard={countCard} infoPromo={infoPromo} />}
+          element={<MainPage infoPromo={infoPromo} films={films} />}
         />
         <Route path={AppRoute.LogIn} element={<LoginPage />} />
         <Route
