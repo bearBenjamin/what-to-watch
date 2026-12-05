@@ -1,4 +1,27 @@
-function Player() {
+import { useParams } from 'react-router-dom';
+import { type Film } from '../../types/types';
+import NoFoundPage from '../no-found-page/no-found-page';
+
+type PlayerProps = {
+  films: Film[];
+}
+
+function Player({films}: PlayerProps): JSX.Element {
+  // eslint-disable-next-line no-console
+  console.log('film: ', films);
+
+  const { id } = useParams();
+  // eslint-disable-next-line no-console
+  console.log('id: ', id);
+
+  const currentFilm = films.find((film) => film.id === Number(id));
+
+  if (!currentFilm) {
+    return (
+      <NoFoundPage />
+    );
+  }
+
   return (
     <div className="player">
       <video src="#" className="player__video" poster="img/player-poster.jpg"></video>

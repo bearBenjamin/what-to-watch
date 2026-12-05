@@ -1,4 +1,4 @@
-import Card from '../card/film-card';
+import { FilmCard } from '../card/film-card';
 import { type Film } from '../../types/types';
 import { useState } from 'react';
 
@@ -15,7 +15,7 @@ export function ListFilm ({ films }: ListFilmProps): JSX.Element {
     setActiveIdFilm(filmId);
   };
 
-  const listFilm = films.map((film) => <Card film={film} key={film.id} onCardHover={handleCardHover} />);
+  const listFilm = films.map((film) => <FilmCard film={film} key={film.id} onCardHover={handleCardHover} />);
 
   return (
     <div className="catalog__films-list">

@@ -1,5 +1,25 @@
 import { type Film } from '../types/types';
 
+export const promoFilm: Film = {
+  id: 1,
+  name: 'The Grand Budapest Hotel',
+  posterImage: 'img/the-grand-budapest-hotel-poster.jpg',
+  previewImage: 'img/the-grand-budapest-hotel.jpg',
+  backgroundImage: 'img/bg-the-grand-budapest-hotel.jpg',
+  backgroundColor: '#A6B7AC',
+  videoLink: 'https://blender.org',
+  previewVideoLink: 'https://blender.org',
+  description: 'In the 1930s, the Grand Budapest Hotel is a popular European ski resort, presided over by concierge Gustave H. Zero, a junior lobby boy, becomes Gustave\'s friend and protege.',
+  rating: 8.9,
+  scoresCount: 240,
+  director: 'Wes Anderson',
+  starring: ['Ralph Fiennes', 'Tony Revolori', 'F. Murray Abraham', 'Mathieu Amalric'],
+  runTime: 99,
+  genre: 'Comedy',
+  released: 2014,
+  isFavorite: true,
+};
+
 export const films: Film[] = [
   {
     id: 1,
