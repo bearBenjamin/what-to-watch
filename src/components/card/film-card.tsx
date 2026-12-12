@@ -9,7 +9,7 @@ type FilmProps = {
 }
 
 export function FilmCard({ film }: FilmProps): JSX.Element {
-  const [isPlaying, setPlaying] = useState(false);
+  const [isPlaying, setPlaying] = useState<boolean>(false);
 
   const { id, name, previewImage, previewVideoLink } = film;
 
@@ -49,7 +49,7 @@ export function FilmCard({ film }: FilmProps): JSX.Element {
       <h3 className="small-film-card__title">
         <Link
           className="small-film-card__link"
-          to={generatePath(AppRoute.Film, { id: String(id) })}
+          to={filmUrl}
         >
           {name}
         </Link>
