@@ -25,4 +25,10 @@ enum AuthorizationStatus {
   Unknow = 'UNKNOW'
 }
 
-export { MAX_SIMILAR_FILMS_COUNT, MIN_REVIEW_LENGTH, MAX_REVIEW_LENGTH, RATING_STARS, AppRoute, AuthorizationStatus };
+enum FilmTab {
+  Overview = 'Overview',
+  Details = 'Details',
+  Reviews = 'Reviews',
+}
+
+export { MAX_SIMILAR_FILMS_COUNT, MIN_REVIEW_LENGTH, MAX_REVIEW_LENGTH, RATING_STARS, AppRoute, AuthorizationStatus, FilmTab };

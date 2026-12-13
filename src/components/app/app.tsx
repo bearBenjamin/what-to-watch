@@ -7,16 +7,17 @@ import Player from '../../pages/player/player';
 import NoFoundPage from '../../pages/no-found-page/no-found-page';
 import PrivateRoute from '../../pages/private-route/private-route';
 import { AppRoute, AuthorizationStatus } from '../../const';
-import { type Film } from '../../types/types';
+import { Review, type Film } from '../../types/types';
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 type AppProps = {
   infoPromo: Film;
   films: Film[];
+  reviews: Review[];
 };
 
-function App({ infoPromo, films }: AppProps): JSX.Element {
+function App({ infoPromo, films, reviews }: AppProps): JSX.Element {
   return (
     <BrowserRouter>
       <Routes>
@@ -33,7 +34,7 @@ function App({ infoPromo, films }: AppProps): JSX.Element {
             </PrivateRoute>
           }
         />
-        <Route path={AppRoute.Film} element={<MoviePage films={ films } />} />
+        <Route path={AppRoute.Film} element={<MoviePage films={ films} reviews={reviews} />} />
         <Route
           path={AppRoute.AddReview}
           element={
